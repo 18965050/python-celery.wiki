@@ -29,7 +29,7 @@ celery是个简单, 灵活和可靠的分布式消息系统, 其任务队列主�
 	```
 
 	```shell
-	celery -A first_step worker --loglevel=info
+	celery -A tasks worker --loglevel=info
 	```
 
 5. 编写服务调用
@@ -47,5 +47,6 @@ celery是个简单, 灵活和可靠的分布式消息系统, 其任务队列主�
 		1. 启动celery worker server时添加 `--pool=solo`参数
 		2. 编写是否实现时不要使用backend参数, 使用配置文件的方式
 	- 这个问题在Unix/Linux环境中不存在
+	- celery4.x和3.x协议存在差异, 注意worker server和client使用相同的celery版本
 	
 6. celery的配置除了通过参数的方式配置, 还可以通过配置或配置文件的方式进行
